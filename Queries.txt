@@ -1,0 +1,260 @@
+Question 1:-Find all the topics and tasks which are thought in the month of October
+Answer:-
+
+db.topics.find({
+  date: { 
+    $gte: new Date("2020-10-01"),
+    $lte: new Date("2020-10-31")
+  }
+})
+
+output:-
+
+{
+  _id: ObjectId('69247c01778dbff11fca7666'),
+  topic: 'HTML',
+  date: 2020-10-05T00:00:00.000Z
+}
+
+{
+  _id: ObjectId('69247c01778dbff11fca7667'),
+  topic: 'CSS',
+  date: 2020-10-10T00:00:00.000Z
+}
+
+{
+  _id: ObjectId('69247c01778dbff11fca7668'),
+  topic: 'JavaScript',
+  date: 2020-10-15T00:00:00.000Z
+}
+Question 2:- tasks
+Answer:-
+
+db.tasks.find({
+  date: { 
+    $gte: new Date("2020-10-01"),
+    $lte: new Date("2020-10-31")
+  }
+})
+
+output:-
+
+{
+  _id: ObjectId('69247c13778dbff11fca766b'),
+  task: 'HTML Task',
+  date: 2020-10-06T00:00:00.000Z
+}
+
+{
+  _id: ObjectId('69247c13778dbff11fca766c'),
+  task: 'CSS Task',
+  date: 2020-10-11T00:00:00.000Z
+}
+
+{
+  _id: ObjectId('69247c13778dbff11fca766d'),
+  task: 'JS Task',
+  date: 2020-10-16T00:00:00.000Z
+}
+
+
+Question 2:-Find all the company drives which appeared between 15 oct-2020 and 31-oct-2020
+Answer:-
+
+db.company_drives.find({
+  date: { 
+    $gte: new Date("2020-10-15"),
+    $lte: new Date("2020-10-31")
+  }
+})
+
+output:-
+
+{
+  _id: ObjectId('69247d35778dbff11fca767a'),
+  company: 'Google',
+  date: 2020-10-16T00:00:00.000Z,
+  students: [
+    1,
+    3
+  ]
+}
+
+{
+  _id: ObjectId('69247d35778dbff11fca767b'),
+  company: 'Amazon',
+  date: 2020-10-20T00:00:00.000Z,
+  students: [
+    2,
+    4,
+    5
+  ]
+}
+
+{
+  _id: ObjectId('69247d35778dbff11fca767b'),
+  company: 'Amazon',
+  date: 2020-10-20T00:00:00.000Z,
+  students: [
+    2,
+    4,
+    5
+  ]
+}
+
+Question 3:-Find all the company drives and students who are appeared for the placement.
+Answer:-
+
+db.company_drives.find({}, { company: 1, students: 1 })
+
+output:-
+
+{
+  _id: ObjectId('69247d35778dbff11fca767a'),
+  company: 'Google',
+  students: [
+    1,
+    3
+  ]
+}
+
+{
+  _id: ObjectId('69247d35778dbff11fca767b'),
+  company: 'Amazon',
+  students: [
+    2,
+    4,
+    5
+  ]
+}
+
+{
+  _id: ObjectId('69247d35778dbff11fca767c'),
+  company: 'Microsoft',
+  students: [
+    1,
+    2
+  ]
+}
+
+{
+  _id: ObjectId('69247d35778dbff11fca767d'),
+  company: 'Zoho',
+  students: [
+    3
+  ]
+}
+
+{
+  _id: ObjectId('69247d35778dbff11fca767e'),
+  company: 'TCS',
+  students: [
+    5
+  ]
+}
+
+Question 4:-Find the number of problems solved by the user in codekata
+Answer:-
+
+db.codekata.find({},{user_id:('69247aff778dbff11fca765c'),solved:1})
+
+output:-
+
+{
+  _id: ObjectId('69247d1d778dbff11fca7675'),
+  solved: 35,
+  user_id: '69247aff778dbff11fca765c'
+}
+
+{
+  _id: ObjectId('69247d1d778dbff11fca7676'),
+  solved: 50,
+  user_id: '69247aff778dbff11fca765c'
+}
+
+{
+  _id: ObjectId('69247d1d778dbff11fca7677'),
+  solved: 70,
+  user_id: '69247aff778dbff11fca765c'
+}
+
+{
+  _id: ObjectId('69247d1d778dbff11fca7678'),
+  solved: 20,
+  user_id: '69247aff778dbff11fca765c'
+}
+
+{
+  _id: ObjectId('69247d1d778dbff11fca7679'),
+  solved: 10,
+  user_id: '69247aff778dbff11fca765c'
+}
+
+Question 5:-Find all the mentors with who has the mentee's count more than 15
+Answer:-
+
+db.mentors.find({ mentees: { $gt: 15 } })
+
+output:-
+
+{
+  _id: ObjectId('69247bd2778dbff11fca7662'),
+  name: 'Kishore',
+  mentees: 20
+}
+
+{
+  _id: ObjectId('69247bd2778dbff11fca7663'),
+  name: 'Meena',
+  mentees: 25
+}
+
+{
+  _id: ObjectId('69247bd2778dbff11fca7663'),
+  name: 'Meena',
+  mentees: 25
+}
+
+{
+  _id: ObjectId('69247bd2778dbff11fca7665'),
+  name: 'Arun',
+  mentees: 18
+}
+
+Question 6:-Find the number of users who are absent and task is not submitted  between 15 oct-2020 and 31-oct-2020
+Answer:-
+
+db.attendance.find({
+  date: {
+    $gte: new Date("2020-10-15"),
+    $lte: new Date("2020-10-31")
+  },
+  status: "absent",
+  task_submitted: false
+})
+
+output:-
+
+{
+  _id: ObjectId('69247e01778dbff11fca7680'),
+  user_id: '69247aff778dbff11fca765d',
+  date: 2020-10-18T00:00:00.000Z,
+  status: 'absent',
+  task_submitted: false
+}
+
+{
+  _id: ObjectId('69247e01778dbff11fca7682'),
+  user_id: '69247aff778dbff11fca765f',
+  date: 2020-10-25T00:00:00.000Z,
+  status: 'absent',
+  task_submitted: false
+}
+
+{
+  _id: ObjectId('69247e01778dbff11fca7683'),
+  user_id: '69247aff778dbff11fca7660',
+  date: 2020-10-30T00:00:00.000Z,
+  status: 'absent',
+  task_submitted: false
+}
